@@ -1,0 +1,72 @@
+#!/bin/bash
+
+# ==========================================
+# DevOps Server Health Check
+# ==========================================
+
+echo "======================================"
+echo "       DEVOPS SERVER HEALTH CHECK"
+echo "======================================"
+
+# System information
+echo ""
+echo "SERVER INFORMATION"
+echo "--------------------------------------"
+echo "Hostname : $(hostname)"
+echo "User     : $(whoami)"
+echo "OS       : $(grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '"')"
+echo "Kernel   : $(uname -r)"
+echo "Uptime   : $(uptime -p)"
+
+# CPU usage
+echo ""
+echo "CPU USAGE"
+echo "--------------------------------------"
+CPU=$(top -bn1 | grep "Cpu(s)" | awk '{print $2 + $4}')
+echo "CPU Usage: ${CPU}%"
+
+# Memory usage
+echo ""
+echo "MEMORY USAGE"
+echo "--------------------------------------"
+free -h
+
+# Disk usage
+echo ""
+echo "DISK USAGE"
+echo "--------------------------------------"
+df -h /
+
+# Check important services
+echo ""
+echo "SERVICE CHECK"
+echo "--------------------------------------"
+
+services=("ssh" "cron")
+
+for service in "${services[@]}"; do
+    if systemctl is-active --quiet "$service"; then
+        echo "$service : RUNNING"
+    else
+        echo "$service : NOT RUNNING"
+    fi
+done
+
+# Check internet connectivity
+echo ""
+echo "NETWORK CHECK"
+echo "--------------------------------------"
+
+if ping -c 1 -W 2 google.com > /dev/null 2>&1; then
+    echo "Internet : CONNECTED"
+else
+    echo "Internet : NOT CONNECTED"
+fi
+
+echo ""
+echo "======================================"
+echo "        HEALTH CHECK COMPLETE"
+echo "======================================"
+```
+#its first dev-project
+
