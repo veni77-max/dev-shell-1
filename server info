@@ -1,0 +1,14 @@
+cat > system-info.sh <<'EOF'
+#!/bin/bash
+
+echo "=============================="
+echo "       Linux System Info"
+echo "=============================="
+echo "Hostname : $(hostname)"
+echo "User     : $(whoami)"
+echo "OS       : $(grep '^PRETTY_NAME=' /etc/os-release | cut -d= -f2- | tr -d '"')"
+echo "Kernel   : $(uname -r)"
+echo "Uptime   : $(uptime -p)"
+echo "Date     : $(date)"
+echo "=============================="
+EOF
